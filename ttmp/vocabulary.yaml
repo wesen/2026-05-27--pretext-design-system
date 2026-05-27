@@ -17,6 +17,8 @@ topics:
       description: Swiss International Typographic Style
     - slug: design-system
       description: UI/design system architecture
+    - slug: grid
+      description: CSS Grid and Swiss typography grid systems
 docTypes:
     - slug: design-doc
       description: Structured rationale and architecture notes
