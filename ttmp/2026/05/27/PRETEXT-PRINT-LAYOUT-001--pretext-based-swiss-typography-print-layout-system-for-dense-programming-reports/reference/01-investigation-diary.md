@@ -249,3 +249,73 @@ Phase 1 is the minimal viable rendering — get a Markdown document parsed, meas
 - Commit: `c99fba8` — Phase 1 implementation (34 files, 6497 insertions)
 - Vite running in tmux session `pretext` at http://localhost:5173/
 - Tests: `cd pretext-print-layout && npx vitest run` (22 pass, ~3s)
+
+## Step 5: Visual Review and Typography Fixes
+
+Took section-by-section screenshots of the rendered page and got detailed reader feedback from the VLM on typography, spacing, composition, and readability. Applied fixes based on the critique.
+
+### Prompt Context
+
+**User prompt (verbatim):** "take smaller parts screenshots of the page, and then ask for detailed feedback on readability, typography problems, layout problems, etc... basically reader feedback on what is clear and what not, etc..."
+
+**Assistant interpretation:** Take high-resolution section screenshots, ask VLM for detailed typographic critique, fix the issues found.
+
+**Inferred user intent:** Validate the visual output against Swiss typography principles and fix real composition problems, not just theoretical ones.
+
+### What I did
+- Took 4 section screenshots (top/bottom of page 1, top/bottom of page 2)
+- Asked VLM for detailed feedback on each section covering: typography, spacing, callout, inline code, tables, code blocks, page breaks, composition
+- Identified 13 issues across critical/important/nice-to-have categories
+- Applied fixes for the most impactful issues:
+  - Wider margins (35/30mm instead of 25/20mm) → body measure reduced to ~70 CPL
+  - H1 bottom spacing increased from 24px to 36px
+  - Callout backgrounds lightened to subtle tints
+  - Callout border reduced from 3px to 2px
+  - Inline code reduced to 9.5px at 85% black with 0.02em tracking
+  - Code line numbers dimmed (opacity 0.4, 8px font)
+  - Language label formatted as title case ("Common Lisp" not "COMMON-LISP")
+  - Table header given gray background, more padding, zebra striping
+  - Hyphenation enabled on prose for better rag
+
+### Why
+The design doc describes Swiss typography principles but the actual rendering needed visual validation against those principles. The VLM feedback caught real composition issues (measure too wide, spacing too tight, callout too loud) that were not obvious from the code alone.
+
+### What worked
+- Section-by-section screenshots at high resolution gave the VLM enough detail to give precise feedback
+- The before/after comparison confirmed the changes were improvements
+- The VLM feedback was remarkably specific (exact pixel suggestions, color values, typography terminology)
+
+### What didn't work
+- Element-targeted screenshots were too tight (just the heading text, not the composition)
+- Full-page screenshots lost too much resolution for detailed critique
+- First attempt at viewport clipping failed because the page was scrolled
+
+### What I learned
+- The VLM is a very effective typography critic — it caught issues with measure, baseline rhythm, color saturation, and hierarchy that would take a trained designer
+- Swiss typography principles translate to very specific pixel values — the feedback was actionable
+- The most impactful change was simply widening margins — it fixed the measure, improved readability, and made the page feel more spacious
+
+### What was tricky to build
+- Getting the right screenshot clipping coordinates when the page is longer than the viewport
+- The Playwright screenshot tool needs careful clip coordinates — `getBoundingClientRect` values are relative to viewport, not document
+
+### What warrants a second pair of eyes
+- The callout padding/label still needs refinement (SUMMARY tag positioning)
+- The code block file paths are still rendered as full code blocks — should be inline or lighter
+- Page 2 still starts with an orphaned short subsection — pagination needs block splitting or orphan prevention for subsections
+
+### What should be done in the future
+- Fix remaining callout padding issues
+- Improve pagination to keep short subsections with their parent sections
+- Consider running headers/footers with section context
+- Add code block captions
+
+### Code review instructions
+- Compare before/after screenshots in the repo root
+- Check `src/theme/tokens.ts` for the margin and spacing changes
+- Check component files for the styling adjustments
+
+### Technical details
+- Commit: `cc02357` — typography improvements (19 files, 366 insertions)
+- Screenshots saved in repo root for reference
+- Tests still pass (22/22)
