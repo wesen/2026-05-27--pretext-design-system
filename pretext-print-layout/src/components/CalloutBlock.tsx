@@ -1,5 +1,5 @@
 import React from 'react';
-import type { CalloutBlock as CalloutBlockType, ContentBlock, PositionedBlock } from '../input/content-model.js';
+import type { CalloutBlock as CalloutBlockType } from '../input/content-model.js';
 import { BlockRenderer } from './BlockRenderer.js';
 import { COLORS } from '../theme/tokens.js';
 
@@ -13,20 +13,19 @@ const CALLOUT_VARIANTS = {
 
 interface CalloutBlockProps {
   block: CalloutBlockType;
-  style: React.CSSProperties;
 }
 
-export function CalloutBlockComponent({ block, style }: CalloutBlockProps) {
+export function CalloutBlockComponent({ block }: CalloutBlockProps) {
   const variant = CALLOUT_VARIANTS[block.variant];
 
   return (
     <div
       style={{
-        ...style,
         borderLeft: `2px solid ${variant.borderColor}`,
         backgroundColor: variant.bgColor,
         padding: '12px 18px',
         marginLeft: '12px',
+        marginBottom: '12px',
       }}
     >
       {variant.label && (

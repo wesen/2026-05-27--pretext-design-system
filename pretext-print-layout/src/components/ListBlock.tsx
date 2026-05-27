@@ -1,18 +1,17 @@
 import React from 'react';
-import type { ListBlock as ListBlockType, ContentBlock } from '../input/content-model.js';
+import type { ListBlock as ListBlockType } from '../input/content-model.js';
 import { InlineContentRenderer } from './ProseBlock.js';
 import { BlockRenderer } from './BlockRenderer.js';
 
 interface ListBlockProps {
   block: ListBlockType;
-  style: React.CSSProperties;
 }
 
-export function ListBlockComponent({ block, style }: ListBlockProps) {
+export function ListBlockComponent({ block }: ListBlockProps) {
   const Tag = block.ordered ? 'ol' : 'ul';
 
   return (
-    <div style={style}>
+    <div style={{ marginBottom: '12px' }}>
       <Tag
         style={{
           fontFamily: "'Newsreader', Georgia, serif",

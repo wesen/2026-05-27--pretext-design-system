@@ -118,15 +118,32 @@ function convertTable(node: Root['children'][number]): TableBlock {
 
 function convertBlockquote(node: { children: Root['children'] }): CalloutBlock {
   const innerBlocks: ContentBlock[] = [];
-  for (const child of node.children) {
-    const block = convertNode(child);
-    if (block) innerBlocks.push(block);
+  const variant = detectCalloutVariant(node);
+
+  for (let i = 0; i < node.children.length; i++) {
+    const child = node.children[i];
+    // If this is the first paragraph and we detected a callout marker,
+    // strip the marker text from the inline content
+    if (i === 0 && child.type === 'paragraph' && variant !== 'default') {
+      const inlineNodes = convertInline((child as { children: PhrasingContent[] }).children);
+      const stripped = stripCalloutMarker(inlineNodes, variant);
+      if (stripped.length > 0) {
+        innerBlocks.push({
+          type: 'prose',
+          id: generateId(),
+          inlineContent: stripped,
+        });
+      }
+    } else {
+      const block = convertNode(child);
+      if (block) innerBlocks.push(block);
+    }
   }
 
   return {
     type: 'callout',
     id: generateId(),
-    variant: detectCalloutVariant(node),
+    variant,
     children: innerBlocks,
   };
 }
@@ -218,4 +235,28 @@ function detectCalloutVariant(node: { children: Root['children'] }): CalloutBloc
     if (/^\[!SUMMARY\]/i.test(text)) return 'summary';
   }
   return 'default';
+}
+
+/**
+ * Strip the callout marker (e.g. [!NOTE], [!SUMMARY]) from inline content.
+ * The marker appears as text at the beginning of the first inline node.
+ */
+function stripCalloutMarker(
+  content: InlineContent[],
+  _variant: CalloutBlock['variant'],
+): InlineContent[] {
+  if (content.length === 0) return content;
+
+  const first = content[0];
+  if (first.type === 'text') {
+    // Remove the marker and any trailing whitespace
+    const stripped = first.value.replace(/^\[!\w+\]\s*/, '');
+    if (stripped.length === 0) {
+      // Marker was the entire first node — drop it
+      return content.slice(1);
+    }
+    return [{ type: 'text', value: stripped }, ...content.slice(1)];
+  }
+
+  return content;
 }

@@ -5,15 +5,14 @@ import { COLORS } from '../theme/tokens.js';
 
 interface TableBlockProps {
   block: TableBlockType;
-  style: React.CSSProperties;
 }
 
-export function TableBlockComponent({ block, style }: TableBlockProps) {
+export function TableBlockComponent({ block }: TableBlockProps) {
   const headerRow = block.rows[0];
   const dataRows = block.rows.slice(1);
 
   return (
-    <div className="table-block" style={{ ...style, overflow: 'hidden' }}>
+    <div className="table-block" style={{ overflow: 'hidden', marginBottom: '12px' }}>
       <table
         style={{
           width: '100%',

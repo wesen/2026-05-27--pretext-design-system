@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Document } from './components/Document.js';
 
 const SAMPLE_MARKDOWN = `# Book OCR Project Report
@@ -47,11 +47,11 @@ The workflow runtime solves this class of problem by making work explicit. A run
 
 ### 2.2 Structured OCR
 
-The structured pipeline was designed to move model output to a safer boundary. Instead of asking the model to write final Markdown, the model returns **JSON**. Go code parses, repairs limited schema drift, validates, and renders Markdown deterministically.
+The structured pipeline was designed to move model output to a safer boundary. Instead of asking the model to write final Markdown, the model returns JSON. Go code parses, repairs limited schema drift, validates, and renders Markdown deterministically.
 
 ## 3. Current state
 
-The project has reached the stage where the architecture is sound and most remaining defects are local quality issues. That is the right stage for audit tooling. The system should turn every repeated manual observation into a deterministic report.
+The project has reached the stage where the architecture is sound and most remaining defects are local quality issues.
 
 - A Lisp-outside-code audit that reports source pages and line numbers.
 - A table/code image audit that reports suspicious image links by alt text.
@@ -59,9 +59,24 @@ The project has reached the stage where the architecture is sound and most remai
 - A runtime-level reset/reprocess operator.
 `;
 
+const REPORT_PATH = '/book-ocr-report.md';
+
 export function App() {
   const [markdown, setMarkdown] = useState(SAMPLE_MARKDOWN);
   const [showEditor, setShowEditor] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const loadReport = async () => {
+    setLoading(true);
+    try {
+      const resp = await fetch(REPORT_PATH);
+      const text = await resp.text();
+      setMarkdown(text);
+    } catch (e) {
+      console.error('Failed to load report:', e);
+    }
+    setLoading(false);
+  };
 
   return (
     <div>
@@ -83,6 +98,9 @@ export function App() {
         <strong>Pretext Print Layout</strong>
         <button onClick={() => setShowEditor(!showEditor)}>
           {showEditor ? 'Hide Editor' : 'Show Editor'}
+        </button>
+        <button onClick={loadReport} disabled={loading}>
+          {loading ? 'Loading...' : 'Load Book OCR Report'}
         </button>
         <button onClick={() => window.print()}>Print / PDF</button>
       </div>

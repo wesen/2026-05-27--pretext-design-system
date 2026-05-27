@@ -66,8 +66,8 @@ export const HEADING_CONFIGS = {
     fontWeight: 700 as const,
     lineHeight: 28,
     letterSpacing: '-0.01em',
-    spacingBefore: 36,
-    spacingAfter: 16,
+    spacingBefore: 20,
+    spacingAfter: 8,
   },
   3: {
     fontSize: 17,

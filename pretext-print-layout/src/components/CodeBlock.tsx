@@ -4,25 +4,24 @@ import { COLORS } from '../theme/tokens.js';
 
 interface CodeBlockProps {
   block: CodeBlockType;
-  style: React.CSSProperties;
 }
 
-export function CodeBlockComponent({ block, style }: CodeBlockProps) {
+export function CodeBlockComponent({ block }: CodeBlockProps) {
   const lines = block.text.split('\n');
 
   return (
     <div
       className="code-block"
       style={{
-        ...style,
         fontFamily: "'JetBrains Mono', Menlo, monospace",
         fontSize: '9px',
         lineHeight: '14px',
         backgroundColor: COLORS.codeBackground,
-        borderLeft: `3px solid ${COLORS.border}`,
+        borderLeft: `2px solid ${COLORS.border}`,
         padding: '12px 18px',
         borderRadius: 0,
         overflow: 'hidden',
+        marginBottom: '12px',
       }}
     >
       {block.language && block.language !== 'text' && (

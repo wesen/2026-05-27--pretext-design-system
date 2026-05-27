@@ -1,5 +1,5 @@
 import React from 'react';
-import type { PositionedBlock, ContentBlock } from '../input/content-model.js';
+import type { PositionedBlock } from '../input/content-model.js';
 import { Heading } from './Heading.js';
 import { ProseBlockComponent } from './ProseBlock.js';
 import { CodeBlockComponent } from './CodeBlock.js';
@@ -13,36 +13,28 @@ interface BlockRendererProps {
 }
 
 export function BlockRenderer({ positionedBlock: pb }: BlockRendererProps) {
-  const style: React.CSSProperties = {
-    position: 'absolute',
-    top: pb.yOffset,
-    left: 0,
-    right: 0,
-    minHeight: pb.heightPx,
-    overflow: 'hidden',
-  };
-
+  // No absolute positioning — blocks flow naturally within the page
   switch (pb.block.type) {
     case 'heading':
-      return <Heading block={pb.block} style={style} />;
+      return <Heading block={pb.block} />;
     case 'prose':
-      return <ProseBlockComponent block={pb.block} style={style} />;
+      return <ProseBlockComponent block={pb.block} />;
     case 'code':
-      return <CodeBlockComponent block={pb.block} style={style} />;
+      return <CodeBlockComponent block={pb.block} />;
     case 'table':
-      return <TableBlockComponent block={pb.block} style={style} />;
+      return <TableBlockComponent block={pb.block} />;
     case 'callout':
-      return <CalloutBlockComponent block={pb.block} style={style} />;
+      return <CalloutBlockComponent block={pb.block} />;
     case 'list':
-      return <ListBlockComponent block={pb.block} style={style} />;
+      return <ListBlockComponent block={pb.block} />;
     case 'image':
       return (
-        <div style={{ ...style, textAlign: 'center', color: '#999' }}>
+        <div style={{ textAlign: 'center', color: '#999', padding: '12px 0' }}>
           [Image: {pb.block.alt ?? pb.block.url}]
         </div>
       );
     case 'horizontal-rule':
-      return <HorizontalRuleComponent style={style} />;
+      return <HorizontalRuleComponent />;
     default:
       return null;
   }

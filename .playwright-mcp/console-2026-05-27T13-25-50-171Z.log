@@ -1,0 +1,13 @@
+[      75ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=26680827:20102
+[     207ms] [WARNING] Failed to decode downloaded font: http://localhost:5173/fonts/Inter-Bold.woff2 @ http://localhost:5173/:0
+[     207ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:5173/:0
+[     207ms] [WARNING] Failed to decode downloaded font: http://localhost:5173/fonts/Inter-SemiBold.woff2 @ http://localhost:5173/:0
+[     207ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:5173/:0
+[     208ms] [WARNING] Failed to decode downloaded font: http://localhost:5173/fonts/Newsreader-Regular.woff2 @ http://localhost:5173/:0
+[     208ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:5173/:0
+[     220ms] [WARNING] Failed to decode downloaded font: http://localhost:5173/fonts/JetBrainsMono-Regular.woff2 @ http://localhost:5173/:0
+[     221ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:5173/:0
+[     221ms] [WARNING] Failed to decode downloaded font: http://localhost:5173/fonts/Newsreader-Italic.woff2 @ http://localhost:5173/:0
+[     221ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:5173/:0
+[     221ms] [WARNING] Failed to decode downloaded font: http://localhost:5173/fonts/Inter-Regular.woff2 @ http://localhost:5173/:0
+[     221ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:5173/:0

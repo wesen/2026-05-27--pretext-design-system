@@ -1,0 +1,31 @@
+[      95ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=26680827:20102
+[     161ms] [WARNING] Failed to decode downloaded font: http://localhost:5173/fonts/Inter-Bold.woff2 @ http://localhost:5173/:0
+[     161ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:5173/:0
+[     161ms] [WARNING] Failed to decode downloaded font: http://localhost:5173/fonts/Newsreader-Regular.woff2 @ http://localhost:5173/:0
+[     161ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:5173/:0
+[     162ms] [WARNING] Failed to decode downloaded font: http://localhost:5173/fonts/Inter-SemiBold.woff2 @ http://localhost:5173/:0
+[     162ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:5173/:0
+[     172ms] [WARNING] Failed to decode downloaded font: http://localhost:5173/fonts/JetBrainsMono-Regular.woff2 @ http://localhost:5173/:0
+[     172ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:5173/:0
+[     172ms] [WARNING] Failed to decode downloaded font: http://localhost:5173/fonts/Newsreader-Italic.woff2 @ http://localhost:5173/:0
+[     172ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:5173/:0
+[     172ms] [WARNING] Failed to decode downloaded font: http://localhost:5173/fonts/Inter-Regular.woff2 @ http://localhost:5173/:0
+[     172ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:5173/:0
+[  296362ms] ReferenceError: stripCalloutMarker is not defined
+    at convertBlockquote (http://localhost:5173/src/input/mdast-to-blocks.ts?t=1779888025586:91:24)
+    at convertNode (http://localhost:5173/src/input/mdast-to-blocks.ts?t=1779888025586:21:14)
+    at mdastToBlocks (http://localhost:5173/src/input/mdast-to-blocks.ts?t=1779888025586:5:19)
+    at http://localhost:5173/src/components/Document.tsx?t=1779888025586:29:20
+    at updateMemo (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=26680827:6545:21)
+    at Object.useMemo (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=26680827:18969:20)
+    at exports.useMemo (http://localhost:5173/node_modules/.vite/deps/chunk-QGYBNTC6.js?v=30653f72:947:36)
+    at Document (http://localhost:5173/src/components/Document.tsx?t=1779888025586:27:21)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=26680827:18509:20)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=26680827:5654:24)
+[  296362ms] [WARNING] %s
+
+%s
+ An error occurred in the <Document> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries. @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=26680827:6965
+[  546269ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5173/src/components/HorizontalRule.tsx?t=1779888275706:0
+[  546269ms] [ERROR] [vite] Failed to reload /src/components/HorizontalRule.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:881

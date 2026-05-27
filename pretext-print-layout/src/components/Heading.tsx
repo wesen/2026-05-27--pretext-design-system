@@ -4,17 +4,15 @@ import { HEADING_CONFIGS, COLORS } from '../theme/tokens.js';
 
 interface HeadingProps {
   block: HeadingBlock;
-  style: React.CSSProperties;
 }
 
-export function Heading({ block, style }: HeadingProps) {
+export function Heading({ block }: HeadingProps) {
   const config = HEADING_CONFIGS[block.level];
 
   const Tag = `h${block.level}` as keyof React.JSX.IntrinsicElements;
 
   return React.createElement(Tag, {
     style: {
-      ...style,
       fontFamily: "'Inter', 'Helvetica Neue', sans-serif",
       fontSize: config.fontSize,
       fontWeight: config.fontWeight,

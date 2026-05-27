@@ -4,14 +4,12 @@ import { COLORS } from '../theme/tokens.js';
 
 interface ProseBlockProps {
   block: ProseBlock;
-  style: React.CSSProperties;
 }
 
-export function ProseBlockComponent({ block, style }: ProseBlockProps) {
+export function ProseBlockComponent({ block }: ProseBlockProps) {
   return (
     <div
       style={{
-        ...style,
         fontFamily: "'Newsreader', Georgia, serif",
         fontSize: '10.5px',
         lineHeight: '16px',
