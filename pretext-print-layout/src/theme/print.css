@@ -1,0 +1,67 @@
+@media print {
+  * {
+    box-shadow: none !important;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+
+  .document {
+    display: block;
+  }
+
+  .page {
+    width: 210mm !important;
+    height: 297mm !important;
+    padding: 25mm 20mm 20mm 25mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    page-break-inside: avoid;
+    position: relative;
+  }
+
+  .page:last-child {
+    page-break-after: auto;
+  }
+
+  .code-block {
+    page-break-inside: avoid;
+  }
+
+  .table-block {
+    page-break-inside: auto;
+  }
+
+  .table-block thead {
+    display: table-header-group;
+  }
+
+  .page-number {
+    position: absolute;
+    bottom: 15mm;
+    right: 20mm;
+    font-family: 'Inter', sans-serif;
+    font-size: 8pt;
+    color: #666;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    color: #666;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
