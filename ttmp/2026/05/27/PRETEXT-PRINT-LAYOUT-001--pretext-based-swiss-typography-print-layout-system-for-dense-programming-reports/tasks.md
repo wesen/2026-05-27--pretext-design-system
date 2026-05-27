@@ -2,10 +2,10 @@
 
 ## TODO
 
-- [ ] Add tasks here
+- [x] Add tasks here
 
-- [ ] Research Pretext library and fetch documentation
-- [ ] Write design and implementation guide
-- [ ] Validate with docmgr doctor
-- [ ] Upload to reMarkable
+- [x] Research Pretext library and fetch documentation
+- [x] Write design and implementation guide
+- [x] Validate with docmgr doctor
+- [x] Upload to reMarkable
 - [ ] Commit all changes

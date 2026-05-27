@@ -149,3 +149,31 @@ The design doc is the primary deliverable. It needs to be exhaustive enough for 
 ### Technical details
 - Design doc path: `ttmp/2026/05/27/PRETEXT-PRINT-LAYOUT-001--.../design-doc/01-pretext-print-layout-system-design-and-implementation-guide.md`
 - Sources directory: 8 files totaling ~90KB of Pretext documentation
+
+## Step 3: Upload to reMarkable
+
+Uploaded the design guide + diary bundle to reMarkable.
+
+### Prompt Context
+
+**User prompt (verbatim):** (see Step 1)
+
+### What I did
+- Added vocabulary slugs (pretext, react, typescript, print-layout, swiss-typography, design-system)
+- Added YAML frontmatter to all 8 source files
+- Ran `docmgr doctor` — all checks passed
+- Committed: `da8e487`
+- Uploaded bundle (design doc + diary) to reMarkable at `/ai/2026/05/27/PRETEXT-PRINT-LAYOUT-001`
+- Verified remote listing
+
+### What worked
+- Clean doctor pass after vocabulary and frontmatter fixes
+- reMarkable upload succeeded first try
+
+### What should be done in the future
+- N/A — ticket deliverables complete
+
+### Technical details
+- Commit: `da8e487` — full ticket workspace with 15 files
+- reMarkable path: `/ai/2026/05/27/PRETEXT-PRINT-LAYOUT-001`
+- Bundle: "Pretext Print Layout System - Design Guide"
