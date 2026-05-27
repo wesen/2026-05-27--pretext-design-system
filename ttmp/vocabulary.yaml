@@ -5,6 +5,18 @@ topics:
       description: Backend services
     - slug: websocket
       description: WebSocket lifecycle & events
+    - slug: pretext
+      description: Pretext text measurement library by chenglou
+    - slug: react
+      description: React UI framework
+    - slug: typescript
+      description: TypeScript programming language
+    - slug: print-layout
+      description: Print typography and page layout
+    - slug: swiss-typography
+      description: Swiss International Typographic Style
+    - slug: design-system
+      description: UI/design system architecture
 docTypes:
     - slug: design-doc
       description: Structured rationale and architecture notes
