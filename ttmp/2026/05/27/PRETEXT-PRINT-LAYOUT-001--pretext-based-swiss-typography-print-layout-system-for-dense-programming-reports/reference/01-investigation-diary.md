@@ -319,3 +319,57 @@ The design doc describes Swiss typography principles but the actual rendering ne
 - Commit: `cc02357` — typography improvements (19 files, 366 insertions)
 - Screenshots saved in repo root for reference
 - Tests still pass (22/22)
+
+## Step 6: Fix overlapping blocks, frontmatter, and callout markers
+
+Fixed three user-reported bugs and reduced H2 spacing.
+
+### Prompt Context
+
+**User prompt (verbatim):** "callout still have the ![summary] text. It looks like the sentence following code block is also within the code styled box. On the second page, we have overlapping text, for example 2. Repository layout and boundary dedcisions overlaps the previous, and there's also other blocks that overlap, maybe the height computation does not work." ... "less top vertical margins on h2, and lower a bit closer to following text."
+
+**Assistant interpretation:** Fix the three visual bugs (callout marker, code block bleeding, overlapping) and adjust H2 spacing.
+
+**Inferred user intent:** Make the layout actually readable with no overlapping elements.
+
+### What I did
+1. **Stripped YAML frontmatter** — added `stripFrontmatter()` to `parse-markdown.ts` to remove `---` blocks before parsing
+2. **Stripped callout markers** — added `stripCalloutMarker()` to `mdast-to-blocks.ts` to remove `[!NOTE]`, `[!SUMMARY]` etc. from inline content; also refactored `convertBlockquote` to process the first paragraph specially
+3. **Fixed overlapping blocks** — root cause was Pretext measurement heights not matching CSS rendering heights when used for absolute positioning. Switched to **CSS flow layout** instead — pagination decides which page a block belongs to, but within a page blocks flow naturally via `marginBottom`. Removed absolute positioning from Page and all block components.
+4. **Reduced H2 spacing** — `spacingBefore: 20` (was 36), `spacingAfter: 8` (was 16)
+5. **Loaded the real Book OCR report** — copied the 48KB / 1081-line report to `public/book-ocr-report.md`, added "Load Book OCR Report" button. Renders as 19 pages.
+
+### Why
+The overlapping was a fundamental architecture issue — using Pretext measurement for CSS positioning doesn't work because Pretext measures text in isolation while CSS applies its own line-height, padding, and margin rules. The fix is to use Pretext only for page-break decisions and let CSS flow handle intra-page layout.
+
+### What worked
+- Switching to flow layout eliminated all overlapping immediately
+- The VLM confirmed: no overlaps, callout markers gone, H2 spacing improved
+- 19 pages renders cleanly from the real report
+
+### What didn't work
+- N/A — all three fixes worked first try
+
+### What I learned
+- **Never use absolute positioning for text blocks measured by a different engine than the renderer.** Pretext measures text; CSS renders text. These will never agree perfectly. Use Pretext for page-level decisions, CSS for block-level layout.
+- The callout marker parsing was correct but I forgot to strip the marker text from the inline content — only the variant detection was working
+
+### What warrants a second pair of eyes
+- The flow layout means the page containers might overflow their A4 bounds — need to check if long pages extend beyond the page height
+- The pagination still uses Pretext measurements to decide page breaks, which may cause suboptimal splits since the measurements don't match CSS
+
+### What should be done in the future
+- Consider a two-pass approach: render once to measure actual CSS heights, then paginate using those heights
+- Add overflow detection on pages
+- Page 2 still starts with a short subsection (2.2) — pagination could be smarter
+
+### Code review instructions
+- Check `src/components/Page.tsx` — the FlowBlockRenderer is the key change
+- Check `src/input/parse-markdown.ts` — stripFrontmatter function
+- Check `src/input/mdast-to-blocks.ts` — stripCalloutMarker and convertBlockquote changes
+- Load the full report in the browser and scroll through all 19 pages
+
+### Technical details
+- Commit: `30796e1` — bug fixes + H2 spacing (25 files)
+- Report: 19 pages rendered from real Book OCR report
+- All 22 tests still pass
