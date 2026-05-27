@@ -17,6 +17,8 @@ export function ProseBlockComponent({ block, style }: ProseBlockProps) {
         lineHeight: '16px',
         color: COLORS.text,
         marginBottom: '12px',
+        hyphens: 'auto' as const,
+        WebkitHyphens: 'auto' as const,
       }}
     >
       <InlineContentRenderer content={block.inlineContent} />
@@ -49,10 +51,12 @@ export function InlineContentRenderer({ content }: { content: InlineContent[] })
                 key={i}
                 style={{
                   fontFamily: "'JetBrains Mono', Menlo, monospace",
-                  fontSize: '9px',
-                  backgroundColor: '#f0f0f0',
+                  fontSize: '9.5px',
+                  color: COLORS.inlineCodeText,
+                  backgroundColor: COLORS.inlineCodeBg,
                   padding: '1px 4px',
                   borderRadius: '2px',
+                  letterSpacing: '0.02em',
                 }}
               >
                 {node.value}

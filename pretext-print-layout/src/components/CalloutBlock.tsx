@@ -4,11 +4,11 @@ import { BlockRenderer } from './BlockRenderer.js';
 import { COLORS } from '../theme/tokens.js';
 
 const CALLOUT_VARIANTS = {
-  note: { borderColor: COLORS.calloutNote, label: 'Note', bgColor: '#f0f4ff' },
-  warning: { borderColor: COLORS.calloutWarning, label: 'Warning', bgColor: '#fef2f2' },
-  summary: { borderColor: COLORS.calloutSummary, label: 'Summary', bgColor: '#f0fdf4' },
-  quote: { borderColor: COLORS.border, label: '', bgColor: COLORS.codeBackground },
-  default: { borderColor: COLORS.border, label: '', bgColor: COLORS.codeBackground },
+  note: { borderColor: COLORS.calloutNote, label: 'Note', bgColor: COLORS.calloutNoteBg },
+  warning: { borderColor: COLORS.calloutWarning, label: 'Warning', bgColor: COLORS.calloutWarningBg },
+  summary: { borderColor: COLORS.calloutSummary, label: 'Summary', bgColor: COLORS.calloutSummaryBg },
+  quote: { borderColor: COLORS.border, label: '', bgColor: COLORS.calloutDefaultBg },
+  default: { borderColor: COLORS.border, label: '', bgColor: COLORS.calloutDefaultBg },
 } as const;
 
 interface CalloutBlockProps {
@@ -23,10 +23,10 @@ export function CalloutBlockComponent({ block, style }: CalloutBlockProps) {
     <div
       style={{
         ...style,
-        borderLeft: `3px solid ${variant.borderColor}`,
+        borderLeft: `2px solid ${variant.borderColor}`,
         backgroundColor: variant.bgColor,
         padding: '12px 18px',
-        marginLeft: '18px',
+        marginLeft: '12px',
       }}
     >
       {variant.label && (

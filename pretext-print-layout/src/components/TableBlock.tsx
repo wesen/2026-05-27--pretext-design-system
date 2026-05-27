@@ -20,7 +20,7 @@ export function TableBlockComponent({ block, style }: TableBlockProps) {
           borderCollapse: 'collapse' as const,
           fontFamily: "'Newsreader', Georgia, serif",
           fontSize: '9.5px',
-          lineHeight: '14px',
+          lineHeight: '15px',
         }}
       >
         <thead>
@@ -30,12 +30,13 @@ export function TableBlockComponent({ block, style }: TableBlockProps) {
                 key={i}
                 style={{
                   textAlign: block.columns[i]?.align ?? 'left',
-                  padding: '8px 6px',
+                  padding: '10px 8px',
                   fontWeight: 700,
                   fontFamily: "'Inter', sans-serif",
-                  fontSize: '9px',
-                  letterSpacing: '0.02em',
+                  fontSize: '8.5px',
+                  letterSpacing: '0.03em',
                   textTransform: 'uppercase' as const,
+                  backgroundColor: '#f5f5f5',
                 }}
               >
                 <InlineContentRenderer content={cell.inlineContent} />
@@ -50,6 +51,7 @@ export function TableBlockComponent({ block, style }: TableBlockProps) {
               style={{
                 borderBottom:
                   rowIdx < dataRows.length - 1 ? `1px solid ${COLORS.borderLight}` : 'none',
+                backgroundColor: rowIdx % 2 === 0 ? 'transparent' : '#fafafa',
               }}
             >
               {row.cells.map((cell, cellIdx) => (
@@ -57,7 +59,7 @@ export function TableBlockComponent({ block, style }: TableBlockProps) {
                   key={cellIdx}
                   style={{
                     textAlign: block.columns[cellIdx]?.align ?? 'left',
-                    padding: '6px',
+                    padding: '8px 8px',
                     verticalAlign: 'top' as const,
                   }}
                 >

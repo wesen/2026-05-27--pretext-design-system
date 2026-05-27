@@ -34,9 +34,10 @@ export function CodeBlockComponent({ block, style }: CodeBlockProps) {
             textTransform: 'uppercase' as const,
             letterSpacing: '0.05em',
             marginBottom: '8px',
+            opacity: 0.6,
           }}
         >
-          {block.language}
+          {formatLanguageName(block.language)}
         </div>
       )}
       {lines.map((line, idx) => (
@@ -44,12 +45,14 @@ export function CodeBlockComponent({ block, style }: CodeBlockProps) {
           <span
             style={{
               display: 'inline-block',
-              width: '32px',
+              width: '28px',
               textAlign: 'right' as const,
-              paddingRight: '12px',
+              paddingRight: '10px',
               color: COLORS.textMuted,
               userSelect: 'none' as const,
               flexShrink: 0,
+              opacity: 0.4,
+              fontSize: '8px',
             }}
           >
             {idx + 1}
@@ -61,4 +64,19 @@ export function CodeBlockComponent({ block, style }: CodeBlockProps) {
       ))}
     </div>
   );
+}
+
+function formatLanguageName(lang: string): string {
+  const names: Record<string, string> = {
+    'common-lisp': 'Common Lisp',
+    'lisp': 'Lisp',
+    'go': 'Go',
+    'typescript': 'TypeScript',
+    'javascript': 'JavaScript',
+    'python': 'Python',
+    'bash': 'Shell',
+    'sh': 'Shell',
+    'text': '',
+  };
+  return names[lang] ?? lang.charAt(0).toUpperCase() + lang.slice(1);
 }

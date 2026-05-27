@@ -1,0 +1,98 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - strong [ref=e5]: Pretext Print Layout
+    - button "Show Editor" [ref=e6]
+    - button "Print / PDF" [ref=e7]
+  - generic [ref=e8]:
+    - generic [ref=e9]:
+      - generic [ref=e10]:
+        - heading "Book OCR Project Report" [level=1] [ref=e11]
+        - generic [ref=e12]:
+          - text: "This report documents the Book OCR project as it stands after the structured workflow and PDF repair work. It covers the full arc of the project: the generic workflow runtime in"
+          - code [ref=e13]: scraper
+          - text: ", the extraction of OCR into the separate"
+          - code [ref=e14]: book-ocr
+          - text: application, the high-quality OCR experiments for Report 794, the diagnosis of neighboring-page context bleed, the structured target-page-only pipeline, workflow-backed execution, figure extraction, PDF rendering, targeted page repair, and the manual validation loop we worked through today.
+        - generic [ref=e15]:
+          - generic [ref=e16]: Summary
+          - generic [ref=e17]: "[!summary]"
+          - list [ref=e19]:
+            - listitem [ref=e20]: The project began as a validation workload for a durable workflow runtime and became a complete OCR application for a 202-page scanned technical report.
+            - listitem [ref=e21]: The main architectural correction was the move from freeform Markdown OCR with neighboring page image context to target-page-only structured JSON plus deterministic Markdown rendering.
+        - heading "1. The problem the project solves" [level=2] [ref=e22]
+        - generic [ref=e23]:
+          - text: A scanned technical book is a difficult OCR target because its pages contain multiple kinds of information. Report 794,
+          - emphasis [ref=e24]: Presentation Based User Interfaces
+          - text: ", includes ordinary prose, front matter, tables of contents, figure lists, diagrams, spreadsheet-like examples, interface screenshots, Common Lisp and Lisp Machine Lisp code listings, captions, page footers, and section headings."
+        - table [ref=e26]:
+          - rowgroup [ref=e27]:
+            - row "Question Why it matters" [ref=e28]:
+              - columnheader "Question" [ref=e29]
+              - columnheader "Why it matters" [ref=e30]
+          - rowgroup [ref=e31]:
+            - row "Did every page run? A final book artifact is incomplete if any page was skipped." [ref=e32]:
+              - cell "Did every page run?" [ref=e33]
+              - cell "A final book artifact is incomplete if any page was skipped." [ref=e34]
+            - row "Did each model call see only the intended target page? Page-boundary correctness is required for reliable figure extraction." [ref=e35]:
+              - cell "Did each model call see only the intended target page?" [ref=e36]
+              - cell "Page-boundary correctness is required for reliable figure extraction." [ref=e37]
+            - row "Can transient provider failures be retried? Long OCR runs must survive TLS errors and rate limits." [ref=e38]:
+              - cell "Can transient provider failures be retried?" [ref=e39]
+              - cell "Long OCR runs must survive TLS errors and rate limits." [ref=e40]
+        - heading "2. Repository layout" [level=2] [ref=e41]
+        - generic [ref=e42]: "The workspace has two main repositories:"
+        - generic [ref=e43]:
+          - generic [ref=e44]:
+            - generic [ref=e45]: "1"
+            - generic [ref=e46]: /home/manuel/workspaces/2026-05-20/book-ocr/scraper
+          - generic [ref=e47]:
+            - generic [ref=e48]: "2"
+            - generic [ref=e49]: /home/manuel/workspaces/2026-05-20/book-ocr/2026-05-20--book-ocr
+        - generic [ref=e50]:
+          - text: The
+          - code [ref=e51]: scraper
+          - text: "repository owns the generic workflow runtime:"
+        - generic [ref=e52]:
+          - generic [ref=e53]: Common Lisp
+          - generic [ref=e54]:
+            - generic [ref=e55]: "1"
+            - generic [ref=e56]: (def-template-presentation-style HOST-INFO HOST nil
+          - generic [ref=e57]:
+            - generic [ref=e58]: "2"
+            - generic [ref=e59]: ("Host "
+          - generic [ref=e60]:
+            - generic [ref=e61]: "3"
+            - generic [ref=e62]: (:name nil)
+          - generic [ref=e63]:
+            - generic [ref=e64]: "4"
+            - generic [ref=e65]: "\" Time: \""
+          - generic [ref=e66]:
+            - generic [ref=e67]: "5"
+            - generic [ref=e68]: (:current-time digital-clock-no-border)
+          - generic [ref=e69]:
+            - generic [ref=e70]: "6"
+            - generic [ref=e71]: "\"; \""
+          - generic [ref=e72]:
+            - generic [ref=e73]: "7"
+            - generic [ref=e74]: (:load-averages host-info-load-averages))
+          - generic [ref=e75]:
+            - generic [ref=e76]: "8"
+            - generic [ref=e77]: :horizontal-layout :border-box)
+        - heading "2.1 Workflow runtime" [level=3] [ref=e78]
+        - generic [ref=e79]: The workflow runtime solves this class of problem by making work explicit. A run contains ops. Ops have kinds, queues, inputs, dependencies, retry policy, status, results, emitted child ops, and artifacts.
+      - generic [ref=e80]: "1"
+    - generic [ref=e81]:
+      - generic [ref=e82]:
+        - heading "2.2 Structured OCR" [level=3] [ref=e83]
+        - generic [ref=e84]:
+          - text: The structured pipeline was designed to move model output to a safer boundary. Instead of asking the model to write final Markdown, the model returns
+          - strong [ref=e85]: JSON
+          - text: . Go code parses, repairs limited schema drift, validates, and renders Markdown deterministically.
+        - heading "3. Current state" [level=2] [ref=e86]
+        - generic [ref=e87]: The project has reached the stage where the architecture is sound and most remaining defects are local quality issues. That is the right stage for audit tooling. The system should turn every repeated manual observation into a deterministic report.
+        - list [ref=e89]:
+          - listitem [ref=e90]: A Lisp-outside-code audit that reports source pages and line numbers.
+          - listitem [ref=e91]: A table/code image audit that reports suspicious image links by alt text.
+          - listitem [ref=e92]: A visible-source-page review PDF mode.
+          - listitem [ref=e93]: A runtime-level reset/reprocess operator.
+      - generic [ref=e94]: "2"

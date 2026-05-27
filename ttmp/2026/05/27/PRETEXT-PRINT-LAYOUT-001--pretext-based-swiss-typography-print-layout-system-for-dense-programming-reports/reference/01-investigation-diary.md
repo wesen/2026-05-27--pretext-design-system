@@ -177,3 +177,75 @@ Uploaded the design guide + diary bundle to reMarkable.
 - Commit: `da8e487` — full ticket workspace with 15 files
 - reMarkable path: `/ai/2026/05/27/PRETEXT-PRINT-LAYOUT-001`
 - Bundle: "Pretext Print Layout System - Design Guide"
+
+## Step 4: Phase 1 Implementation — Core Pipeline
+
+Scaffolded the `pretext-print-layout/` project with the full Phase 1 pipeline: input parsing, Pretext measurement, pagination, and React components. All 22 tests pass, TypeScript compiles clean, Vite dev server runs.
+
+### Prompt Context
+
+**User prompt (verbatim):** "go ahead, work task by task, commit at appropriate intervals, and keep a diary as you work"
+
+**Assistant interpretation:** Implement Phase 1 from the design doc, file by file, with tests.
+
+**Inferred user intent:** Build the working system, not just write about it.
+
+### What I did
+- Scaffolded Vite + React + TypeScript project with Pretext dependency
+- Implemented 4-layer architecture:
+  - **Input layer** (3 files): `parse-markdown.ts` (remark + remark-gfm), `content-model.ts` (all TypeScript types), `mdast-to-blocks.ts` (full converter)
+  - **Measurement layer** (4 files): `fonts.ts` (Swiss typography font constants), `cache.ts` (prepared handle caching), `measure-heading.ts`, `measure-prose.ts` (Pretext-based), `measure.ts` (dispatcher with estimates for other block types)
+  - **Pagination** (1 file): `paginate.ts` (greedy flow with orphan prevention)
+  - **Components** (9 files): Document, Page, Heading, ProseBlock, CodeBlock, TableBlock, CalloutBlock, ListBlock, HorizontalRule, BlockRenderer
+  - **Theme** (3 files): tokens.ts (page sizes, colors, heading configs), fonts.css (@font-face), print.css (@media print)
+  - **App** (2 files): App.tsx (sample report + editor toggle + print button), main.tsx (entry point)
+- Wrote 22 unit tests across 3 test files (input, measurement, pagination)
+- Fixed issues:
+  - remark-parse needs `remark-gfm` plugin for GFM tables
+  - Pretext needs `canvas` npm package + `jsdom` vitest environment for tests
+  - MDAST type narrowing for table/list nodes required type assertions
+  - H1/H2 height test needed adjustment (H2 has more spacing.before, making total taller than H1)
+
+### Why
+Phase 1 is the minimal viable rendering — get a Markdown document parsed, measured, paginated, and rendered as Swiss-typography HTML in the browser.
+
+### What worked
+- Pretext API integration was straightforward — `prepare()` + `layout()` pattern maps well to the measurement layer
+- The typed content model makes the converter, measurement, and rendering layers type-safe
+- Vite + React + TypeScript setup was clean with no issues
+
+### What didn't work
+- `remark-parse` doesn't support GFM tables by default — needed `remark-gfm` plugin (discovered via failing test)
+- Pretext's `prepare()` needs a real Canvas context — jsdom's stub `getContext()` returns null. Fixed by installing the `canvas` npm package (node-canvas bindings)
+- The `H1 > H2` height assertion was wrong because H2 has 36px spacing-before while H1 has 0px
+
+### What I learned
+- Pretext is remarkably easy to integrate — the two-phase API is clean and the types are good
+- The Swiss typography spacing system (baseline grid, heading configs) translates directly to pixel constants that Pretext can use
+- Testing Pretext in Node.js requires real canvas — the `canvas` npm package provides this
+
+### What was tricky to build
+- The MDAST type system is strict — `table.align` can be `null | undefined`, `list.ordered` can be `boolean | null | undefined`. Had to use type narrowing with `as` assertions and throw guards
+- Getting the right vitest environment for Pretext tests required `@vitest-environment jsdom` annotation AND the `canvas` package
+
+### What warrants a second pair of eyes
+- The measurement layer uses estimates for code/table/callout/list/image blocks — these need real Pretext measurement in Phase 2+
+- The pagination engine doesn't split blocks yet — long prose/code blocks will push content to the next page leaving large white gaps
+
+### What should be done in the future
+- Visual verification in the browser (screenshot)
+- Phase 2: rich-inline for prose blocks with mixed formatting
+- Phase 3: real Pretext measurement for code blocks and tables
+- Phase 4: block splitting for pagination
+
+### Code review instructions
+- Start at `src/index.ts` for public API
+- Read `src/input/content-model.ts` for the type system
+- Check `src/measurement/measure.ts` for the dispatch + estimate pattern
+- Run `npx vitest run` to verify all 22 tests pass
+- Open http://localhost:5173/ to see the rendered sample report
+
+### Technical details
+- Commit: `c99fba8` — Phase 1 implementation (34 files, 6497 insertions)
+- Vite running in tmux session `pretext` at http://localhost:5173/
+- Tests: `cd pretext-print-layout && npx vitest run` (22 pass, ~3s)

@@ -18,8 +18,8 @@ export const PAGE = {
   A4_HEIGHT_MM: 297,
   MARGIN_TOP_MM: 25,
   MARGIN_BOTTOM_MM: 20,
-  MARGIN_LEFT_MM: 25,
-  MARGIN_RIGHT_MM: 20,
+  MARGIN_LEFT_MM: 35,
+  MARGIN_RIGHT_MM: 30,
 } as const;
 
 export const PAGE_PX = {
@@ -40,10 +40,16 @@ export const COLORS = {
   border: '#333333',
   borderLight: '#e0e0e0',
   background: '#ffffff',
-  codeBackground: '#fafafa',
+  codeBackground: '#f5f5f5',
   calloutNote: '#2563eb',
   calloutWarning: '#dc2626',
   calloutSummary: '#059669',
+  calloutNoteBg: '#f7f9ff',
+  calloutWarningBg: '#fef7f7',
+  calloutSummaryBg: '#f4faf7',
+  calloutDefaultBg: '#f9f9f9',
+  inlineCodeBg: '#f0f0f0',
+  inlineCodeText: '#333333',
 } as const;
 
 export const HEADING_CONFIGS = {
@@ -53,7 +59,7 @@ export const HEADING_CONFIGS = {
     lineHeight: 36,
     letterSpacing: '-0.02em',
     spacingBefore: 0,
-    spacingAfter: 24,
+    spacingAfter: 36,
   },
   2: {
     fontSize: 22,
